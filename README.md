@@ -67,6 +67,8 @@ periodic-table tile reading **Po / 84**.
 If you use this lab for your own content, please keep the creator credit and the
 authorized-testing disclaimer intact.
 
+Sice this is totally free to use, I want to guys to please at least star this repo, which can help me a lot.
+
 ---
 
 ## 3. Setup & installation
