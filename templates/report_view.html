@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ filename }} · Polonium Lab{% endblock %}
+{% block content %}
+<div class="page" style="max-width:820px">
+  <div class="page-head">
+    <div><div class="eyebrow">WORKSPACE / REPORTS</div><h1>{{ filename }}</h1><a href="/reports" class="subheading" style="text-decoration:none">← Back to reports</a></div>
+  </div>
+  <pre class="file-view">{{ content }}</pre>
+</div>
+{% endblock %}

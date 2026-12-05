@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Unit Converter · Polonium Lab{% endblock %}
+{% block content %}
+<div class="page" style="max-width:720px">
+  <div class="page-head">
+    <div><div class="eyebrow">WORKSPACE / TOOLS</div><h1>Unit converter</h1><p class="subheading">Internal QA utility — doubles a numeric value.</p></div>
+  </div>
+  <div class="card">
+    <form method="post" action="/system/status">
+      <div class="field-row">
+        <label for="value">Value</label>
+        <input id="value" name="value" type="text" value="{{ value }}" placeholder="Enter a number" style="width:100%;height:46px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 13px;color:var(--ink);font-size:13.5px">
+      </div>
+      <button type="submit" class="btn-sm" style="width:auto;padding:0 22px">Convert</button>
+    </form>
+    {% if outcome is not none %}<div class="result-box">Result: <b>{{ outcome }}</b></div>{% endif %}
+    {% if trace %}<div class="trace-box">{{ trace }}</div>{% endif %}
+  </div>
+  <p class="demo-note">Other tools: <a href="/tools/url-preview" style="color:var(--blue);text-decoration:none">URL preview</a></p>
+</div>
+{% endblock %}

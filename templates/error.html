@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Polonium Lab{% endblock %}
+{% block main_class %} class="center"{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="code">ERROR {{ code }}</div>
+  <h1>{{ title }}</h1>
+  <p>{{ detail }}</p>
+  <p><a href="/" style="color:var(--accent);text-decoration:none;font-weight:600">← Back to sign in</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+POLONIUM LAB — Incident Report #2026-014 (fictional)
+--------------------------------------------------------
+Summary: Brief service degradation on the ticketing module.
+Root cause: fictional placeholder for training purposes.
+Status: resolved.

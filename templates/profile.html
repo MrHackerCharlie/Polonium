@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Profile · Polonium Lab{% endblock %}
+{% block content %}
+<div class="page" style="max-width:720px">
+  <div class="page-head">
+    <div><div class="eyebrow">WORKSPACE / PROFILE</div><h1>{{ target.full_name }}</h1><p class="subheading">User ID #{{ target.id }} · {{ target.role_label }}</p></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <dl class="kv">
+      <dt>Email</dt><dd>{{ target.email }}</dd>
+      <dt>Phone</dt><dd>{{ target.phone }}</dd>
+      <dt>Role</dt><dd>{{ target.role_label }}</dd>
+      <dt>Account created</dt><dd>{{ target.created_at }}</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Personal notes <span style="color:var(--muted);font-weight:400;font-size:11px">(visible only to you)</span></h3>
+    <form method="post" action="/profile/{{ target.id }}/notes">
+      <textarea name="notes" rows="4" style="width:100%">{{ target.notes }}</textarea>
+      <div class="btn-row" style="margin-top:12px">
+        <button type="submit" class="btn-sm" style="width:auto;padding:0 20px">Save notes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

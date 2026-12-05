@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket_id }} · Polonium Lab{% endblock %}
+{% block content %}
+<div class="page" style="max-width:760px">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">TICKET #{{ ticket_id }}</div>
+      <h1>{{ ticket.subject }}</h1>
+      <p class="subheading">Opened by {{ owner.full_name }} ({{ owner.email }}) · {{ ticket.assigned_to }} · <span class="badge {{ ticket.status }}">{{ ticket.status.replace('_',' ') }}</span></p>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:20px">
+    <p style="margin:0;line-height:1.6">{{ ticket.body }}</p>
+  </div>
+  <h3 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px">Comments</h3>
+  {% for c in ticket.comments %}
+  <div class="comment">
+    <b>{{ c.author }}</b><span class="ts">{{ c.ts }}</span>
+    <div class="body">{{ c.body|safe }}</div>
+  </div>
+  {% else %}
+  <p class="subheading">No comments yet.</p>
+  {% endfor %}
+  <div class="card" style="margin-top:16px">
+    <form method="post" action="/tickets/{{ ticket_id }}/comment">
+      <label for="body" style="font-size:11.5px;font-weight:700;color:#b7c2d6;display:block;margin-bottom:7px">Add a comment</label>
+      <textarea id="body" name="body" rows="3" style="width:100%" placeholder="Add an update..."></textarea>
+      <div class="btn-row" style="margin-top:12px">
+        <button type="submit" class="btn-sm" style="width:auto;padding:0 20px">Post comment</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

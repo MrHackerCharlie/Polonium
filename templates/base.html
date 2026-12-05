@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Polonium Lab{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e14'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='15' font-weight='700' fill='%2339ff88' text-anchor='middle'%3EPo%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="disclaimer-bar">⚠ <b>AUTHORIZED LOCAL TESTING ONLY</b> — {{ app_name }} is an intentionally vulnerable training app. Fictional data only. Never expose it beyond 127.0.0.1.</div>
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark"><span class="sym">Po</span><span class="num">84</span></span>
+    <span class="brand-name">POLONIUM<span class="sub">lab</span></span>
+  </a>
+  {% if current_user %}
+  <nav class="main-nav">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/tickets">Tickets</a>
+    <a href="/search">Search</a>
+    <a href="/reports">Reports</a>
+    <a href="/tools/url-preview">Tools</a>
+    {% if is_admin_ui %}<a class="nav-admin" href="/admin">Admin</a>{% endif %}
+  </nav>
+  {% endif %}
+  <div class="top-right">
+    <span class="secure-dot"></span>
+    {% if current_user %}
+      <span class="user-chip">
+        <span class="avatar">{{ current_user.name[0] }}</span>
+        {{ current_user.name }}
+        <span class="role-badge">{{ current_user.role_label }}</span>
+      </span>
+      <form method="post" action="/logout" style="margin:0"><button type="submit" class="btn-ghost">Sign out</button></form>
+    {% else %}
+      <a href="/go?to=https://docs.polonium.lab/help" class="btn-ghost" style="text-decoration:none;display:inline-block">Help center</a>
+    {% endif %}
+  </div>
+</header>
+<main{% block main_class %}{% endblock %}>{% block content %}{% endblock %}</main>
+<footer>
+  <div>© 2026 Polonium Lab · Local training environment only</div>
+  <div>
+    <a href="/account/recovery">Account help</a>
+    <a href="/health">System status</a>
+    <a href="https://youtube.com/@Mr.HackerCharlie" target="_blank" rel="noopener">YouTube · Mr.HackerCharlie</a>
+    <a href="https://discord.gg/rbCmYGg2rd" target="_blank" rel="noopener">Discord</a>
+  </div>
+</footer>
+<div class="lab-ribbon">LOCAL TRAINING ENVIRONMENT</div>
+</body>
+</html>

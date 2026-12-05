@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin · Polonium Lab{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <div><div class="eyebrow">ADMIN CONSOLE</div><h1>Workspace administration</h1><p class="subheading">All users and tickets across the workspace.</p></div>
+  </div>
+  <div class="card" style="padding:0;margin-bottom:20px">
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Password hash (MD5)</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td><a href="/profile/{{ u.id }}">{{ u.full_name }}</a></td>
+          <td>{{ u.email }}</td>
+          <td><span class="badge {{ 'role-admin' if u.role == 'admin' else 'role-other' }}">{{ u.role_label }}</span></td>
+          <td style="font-family:var(--mono);font-size:11px;color:var(--muted)">{{ u.password_hash }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card" style="padding:0">
+    <table>
+      <thead><tr><th>ID</th><th>Subject</th><th>Owner</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for t in all_tickets %}
+        <tr>
+          <td><a href="/tickets/{{ t.id }}">#{{ t.id }}</a></td>
+          <td>{{ t.subject }}</td>
+          <td>{{ t.owner_id }}</td>
+          <td><span class="badge {{ t.status }}">{{ t.status.replace('_',' ') }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="demo-note">Diagnostics: <a href="/system/debug" style="color:var(--blue);text-decoration:none">/system/debug</a></p>
+</div>
+{% endblock %}

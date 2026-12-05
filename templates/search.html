@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Search · Polonium Lab{% endblock %}
+{% block content %}
+<div class="page" style="max-width:720px">
+  <div class="page-head">
+    <div><div class="eyebrow">WORKSPACE / KNOWLEDGE BASE</div><h1>Search help articles</h1><p class="subheading">Find how-to guides and workspace documentation.</p></div>
+  </div>
+  <form method="get" action="/search" style="display:flex;gap:10px;margin-bottom:20px">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search articles..." style="flex:1;height:46px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 14px;color:var(--ink);font-size:13.5px">
+    <button type="submit" class="btn-sm" style="width:auto;padding:0 22px">Search</button>
+  </form>
+  {% if q %}<p class="subheading">Showing results for: {{ q|safe }}</p>{% endif %}
+  <div class="card" style="padding:0">
+    <table>
+      <tbody>
+        {% for r in results %}
+        <tr><td>{{ r }}</td></tr>
+        {% else %}
+        <tr><td style="color:var(--muted)">No articles matched your search.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

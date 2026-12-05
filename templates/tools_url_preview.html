@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}URL Preview Tool · Polonium Lab{% endblock %}
+{% block content %}
+<div class="page" style="max-width:720px">
+  <div class="page-head">
+    <div><div class="eyebrow">WORKSPACE / TOOLS</div><h1>URL preview</h1><p class="subheading">Fetch a quick preview of an external link before sharing it in a ticket.</p></div>
+  </div>
+  <div class="card">
+    <form method="post" action="/tools/url-preview">
+      <div class="field-row">
+        <label for="target_url">URL to preview</label>
+        <input id="target_url" name="target_url" type="text" value="{{ target_url }}" placeholder="https://example.com" style="width:100%;height:46px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 13px;color:var(--ink);font-size:13.5px">
+      </div>
+      <button type="submit" class="btn-sm" style="width:auto;padding:0 22px">Preview</button>
+    </form>
+    {% if error %}<div class="notice error" style="margin-top:16px">{{ error }}</div>{% endif %}
+    {% if result %}
+    <div class="result-box">
+      <dl class="kv">
+        <dt>Status</dt><dd>{{ result.status_code }}</dd>
+        <dt>Content-Type</dt><dd>{{ result.content_type }}</dd>
+      </dl>
+      <pre class="file-view" style="margin-top:12px;max-height:260px">{{ result.snippet }}</pre>
+    </div>
+    {% endif %}
+  </div>
+  <p class="demo-note">Other tools: <a href="/system/status" style="color:var(--blue);text-decoration:none">Unit converter</a></p>
+</div>
+{% endblock %}

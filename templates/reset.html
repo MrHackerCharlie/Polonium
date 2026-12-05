@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Reset password · Polonium Lab{% endblock %}
+{% block main_class %} class="center"{% endblock %}
+{% block content %}
+<section class="auth-layout single">
+  <div class="auth-card">
+    <a class="back" href="/">← Back to sign in</a>
+    <div class="eyebrow">ACCOUNT SUPPORT</div>
+    <h1>Choose a new password</h1>
+    {% if message %}<div class="notice {{ message_type }}">{{ message }}</div>{% endif %}
+    {% if token and email %}
+      <p class="subheading">Setting a new password for <b>{{ email }}</b>.</p>
+      <form method="post" action="/account/reset/{{ token }}">
+        <label for="password">New password</label>
+        <input id="password" name="password" type="password" placeholder="Enter a new password" required>
+        <button type="submit">Update password <span>→</span></button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

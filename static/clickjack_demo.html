@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clickjacking demo — Polonium Lab</title>
+<style>
+  body{margin:0;background:#0a0e14;color:#e7edf7;font-family:Arial,Helvetica,sans-serif;padding:24px}
+  h1{font-size:18px}
+  p{color:#8a97ae;font-size:13px;max-width:640px;line-height:1.6}
+  .frame-wrap{position:relative;width:900px;max-width:100%;height:600px;border:2px dashed #ff5d7a;border-radius:10px;overflow:hidden}
+  .overlay{
+    position:absolute;top:40px;left:40px;background:#39ff88;color:#06130b;
+    font-weight:700;padding:14px 22px;border-radius:8px;cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,.4);
+  }
+  iframe{width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+  <h1>⚠ Clickjacking demo (bonus, VULN #16)</h1>
+  <p>This page embeds the Polonium Lab dashboard in an iframe and overlays a fake
+  "Claim reward" button on top of it. Because the app sets no
+  <code>X-Frame-Options</code> / <code>frame-ancestors</code> header, the browser
+  allows the framing, and a click intended for the overlay can land on a real
+  button underneath (e.g. "Sign out", or any state-changing action added later).
+  You must be logged in to <code>http://127.0.0.1:5000</code> in this same
+  browser for the framed page to show your session.</p>
+  <div class="frame-wrap">
+    <div class="overlay">Claim your reward →</div>
+    <iframe src="http://127.0.0.1:5000/dashboard"></iframe>
+  </div>
+</body>
+</html>

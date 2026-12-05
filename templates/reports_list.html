@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Reports · Polonium Lab{% endblock %}
+{% block content %}
+<div class="page" style="max-width:720px">
+  <div class="page-head">
+    <div><div class="eyebrow">WORKSPACE / REPORTS</div><h1>Reports library</h1><p class="subheading">Shared security and operations reports.</p></div>
+  </div>
+  <div class="card" style="padding:0">
+    <table>
+      <thead><tr><th>File</th><th></th></tr></thead>
+      <tbody>
+        {% for n in names %}
+        <tr><td>{{ n }}</td><td><a href="/reports/{{ n }}">View →</a></td></tr>
+        {% else %}
+        <tr><td colspan="2" style="color:var(--muted)">No reports available.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

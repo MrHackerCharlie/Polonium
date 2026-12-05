@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Account recovery · Polonium Lab{% endblock %}
+{% block main_class %} class="center"{% endblock %}
+{% block content %}
+<section class="auth-layout single">
+  <div class="auth-card">
+    <a class="back" href="/">← Back to sign in</a>
+    <div class="eyebrow">ACCOUNT SUPPORT</div>
+    <h1>Reset your password</h1>
+    <p class="subheading">Enter the work email associated with your Polonium account.</p>
+    {% if message %}<div class="notice {{ message_type }}">{{ message }}</div>{% endif %}
+    <form method="post" action="/account/recovery">
+      <label for="email">Work email</label>
+      <input id="email" name="email" type="text" placeholder="name@polonium.lab" value="{{ submitted_email|default('') }}" required>
+      <button type="submit">Continue <span>→</span></button>
+    </form>
+    <p class="signup">Need help? Contact your workspace administrator.</p>
+  </div>
+</section>
+{% endblock %}

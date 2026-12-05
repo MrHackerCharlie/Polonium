@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Tickets · Polonium Lab{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <div><div class="eyebrow">WORKSPACE / TICKETS</div><h1>Your tickets</h1><p class="subheading">Support and infrastructure requests assigned to you.</p></div>
+  </div>
+  <div class="card" style="padding:0">
+    <table>
+      <thead><tr><th>ID</th><th>Subject</th><th>Team</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for t in my_tickets %}
+        <tr>
+          <td>#{{ t.id }}</td>
+          <td>{{ t.subject }}</td>
+          <td>{{ t.assigned_to }}</td>
+          <td><span class="badge {{ t.status }}">{{ t.status.replace('_',' ') }}</span></td>
+          <td><a href="/tickets/{{ t.id }}">Open →</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" style="color:var(--muted)">No tickets yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="demo-note">Tip for testers: ticket IDs are small sequential integers — try changing the number in a ticket URL.</p>
+</div>
+{% endblock %}
