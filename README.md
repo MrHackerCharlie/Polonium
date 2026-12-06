@@ -1,5 +1,4 @@
 ![Screenshot of the app](Screenshots/Screenshot_4.png)
-![Screenshot of the app](Screenshots/Screenshot_2.png)
 
 # ☢ Polonium Lab
 
@@ -110,6 +109,8 @@ You should see:
 
 Alternative start command: `flask --app app run --port 5000`
 
+![Video installation Setup](Videos/Setup.mp4)
+
 ### What happens automatically on startup
 
 - `polonium_lab.db` (SQLite) is **deleted and recreated** with all seeded users.
@@ -150,6 +151,8 @@ All six accounts are fully working logins. Passwords deliberately follow one pre
 - Accounts 5 and 6 are extra IDOR targets so that ID-enumeration demos have more than four IDs to walk through.
 - Passwords are stored as **unsalted MD5** (VULN #6).
 - If you change a password during a demo (e.g. via the reset flow), restart the app to restore the defaults.
+
+![Screenshot of the app](Screenshots/Screenshot_2.png)
 
 ---
 
