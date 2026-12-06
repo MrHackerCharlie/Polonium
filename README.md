@@ -109,7 +109,7 @@ You should see:
 
 Alternative start command: `flask --app app run --port 5000`
 
-![Video installation Setup](Videos/Setup.mp4)
+![Video installation Setup](Videos/Setup.gif)
 
 ### What happens automatically on startup
 
