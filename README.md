@@ -1,4 +1,5 @@
 ![Screenshot of the app](Screenshots/Screenshot_4.png)
+![Screenshot of the app](Screenshots/Screenshot_2.png)
 
 # ☢ Polonium Lab
 
