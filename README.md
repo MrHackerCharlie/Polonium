@@ -1,3 +1,5 @@
+![Screenshot of the app](Screenshots/Screenshot_4.png)
+
 # ☢ Polonium Lab
 
 > **⚠ AUTHORIZED LOCAL TESTING ONLY — EDUCATIONAL USE ONLY ⚠**
