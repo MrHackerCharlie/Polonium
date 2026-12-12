@@ -152,7 +152,7 @@ All six accounts are fully working logins. Passwords deliberately follow one pre
 - Passwords are stored as **unsalted MD5** (VULN #6).
 - If you change a password during a demo (e.g. via the reset flow), restart the app to restore the defaults.
 
-![Screenshot of the app](Screenshots/Screenshot_2.png)
+![Screenshot of the app](Screenshots/Screenshot_3.png)
 
 ---
 
